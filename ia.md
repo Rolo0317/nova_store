@@ -12,6 +12,61 @@
 
 ---
 
+## Prompts relevantes
+
+A continuación algunos de los prompts reales utilizados durante el desarrollo, que muestran cómo se dirigió la IA:
+
+### Inicio del proyecto
+```
+"leee los md y sigue con la fase 3"
+```
+El asistente leyó PLANNING.md y PROGRESS.md, entendió el contexto acumulado y construyó el Header, ProductCard, ProductGrid y CatalogPage con tests.
+
+### Diagnóstico de bug crítico
+```
+"Al cargar la página por primera vez ocurre lo siguiente:
+- Las imágenes no aparecen
+- Los detalles/información no aparecen
+- Al hacer click en cualquier filtro de categoría, todo carga correctamente
+
+El problema raíz probable: el fetch o render está condicionado a un cambio de estado
+del filtro (onChange/onClick), pero no se ejecuta al montar el componente"
+```
+El asistente identificó que el `prevKeyRef` en `useProducts.ts` bloqueaba el segundo `useEffect` de React StrictMode y propuso eliminar el ref.
+
+### Corrección de emojis
+```
+"REGLA: cero emojis en toda la respuesta y elimina todos los emojis de línea de código"
+```
+Reemplazó 🎉 en CartSummary, 🛒 en CartDrawer, 🔍/⚠️ en CatalogPage con SVG inline, y los emojis de categorías del backend con iconos Heroicons en CategoryFilter.
+
+### Despliegue en Vercel
+```
+"el despliegue lo realizaremos en vercel lo ideal es que sea el backend y el frontend
+entonces necesitamos que funcione"
+```
+El asistente creó `vercel.json` para ambos proyectos, adaptó el `server.ts` para exportar la app condicionalmente, y ajustó el CORS para aceptar dominios `.vercel.app`.
+
+### Corrección del error de despliegue
+```
+"me aparece error not found en el production deployment de vercel"
+```
+El asistente diagnosticó que Vercel clonaba el commit anterior a la configuración, identificó el problema con `tsconfig.json` (`NodeNext` → `ESNext + Bundler`) y añadió `includeFiles: src/**` al vercel.json del backend.
+
+### Actualización de documentación
+```
+"actualiza los md de front recuerda que debes ir haciendo commit a todo por favor"
+```
+El asistente actualizó README.md, PROGRESS.md, FRONTEND.md, decisiones.md e ia.md con commits individuales en español humanizado.
+
+### Verificación de requisitos
+```
+"este proyecto que realizamos cumple con estos requisitos? [lista de requisitos]"
+```
+El asistente hizo un análisis honesto identificando 4 secciones faltantes en decisiones.md, 1 en ia.md, y la ausencia de 'Qué haría con más tiempo' — y las completó inmediatamente.
+
+---
+
 ## Cómo se utilizó
 
 ### 1. Generación de código por fases
