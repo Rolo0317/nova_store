@@ -236,81 +236,87 @@ interface FiltersState {
 
 ## Fases de Desarrollo
 
-### Fase 0 — Setup (30 min)
-- [ ] Migrar estructura: mover contenido actual de `/` a `/frontend/`
-- [ ] Crear `/backend/` con Express + TypeScript
-- [ ] Configurar `docker-compose.yml`
-- [ ] Instalar dependencias: React, React Router, Zustand, Tailwind
-- [ ] Configurar Vitest + React Testing Library
-- [ ] Configurar Playwright
-- [ ] Git init + primer commit
-- [ ] Definir design tokens en Tailwind (colores, fuentes)
+### ✅ Fase 0 — Setup (30 min) — `commit a1a0997`
+- [x] Migrar estructura: mover contenido actual de `/` a `/frontend/`
+- [x] Crear `/backend/` con Express + TypeScript
+- [x] Configurar `docker-compose.yml`
+- [x] Instalar dependencias: React, React Router, Zustand, Tailwind
+- [x] Configurar Vitest + React Testing Library
+- [x] Configurar Playwright
+- [x] Git init + primer commit
+- [x] Definir design tokens en Tailwind (colores, fuentes)
 
-### Fase 1 — Datos mock y API (30 min)
-- [ ] Crear 35 productos mock con imágenes de Unsplash/Picsum
-- [ ] Crear 6 categorías (Electrónica, Ropa, Hogar, Deportes, Libros, Accesorios)
-- [ ] Implementar rutas Express con filtrado/paginación
-- [ ] Test de endpoints con curl/Insomnia
+### ✅ Fase 1 — Datos mock y API (30 min) — `commit 0320090`
+- [x] Crear 36 productos mock con imágenes de Picsum (6 categorías × 5–8 productos)
+- [x] Crear 6 categorías (Electrónica, Ropa, Hogar, Deportes, Libros, Accesorios)
+- [x] Implementar rutas Express con filtrado/paginación/sorting
+- [x] Verificar todos los endpoints con curl
+- [x] Hooks del frontend: useProducts, useProduct, useCategories, useCart, useFilters, useDebounce
 
-### Fase 2 — Design system base (30 min)
-- [ ] Tokens de color (primario, neutros, semánticos)
-- [ ] Componentes UI: Button, Badge, Input, Select, Skeleton, RatingStars, EmptyState
-- [ ] Tests unitarios de componentes UI críticos
+### ✅ Fase 2 — Design system base (30 min) — `commit a20c3ce`
+- [x] Tokens de color (primario #6C63FF, acento #FF6584, neutros slate)
+- [x] Button: 5 variantes, 3 tamaños, loading spinner, iconos
+- [x] Badge: ProductBadge + InventoryBadge
+- [x] Input: label, error, hint, iconos
+- [x] Select: nativo estilizado con chevron
+- [x] Skeleton: base + SkeletonProductCard + SkeletonProductDetail
+- [x] RatingStars: media estrella, aria accesible
+- [x] EmptyState: icono, título, descripción, acción
+- [x] 13/13 tests unitarios pasando
 
-### Fase 3 — Catálogo de productos (60 min)
-- [ ] `useProducts` hook con fetch + loading/error states
+### 🔜 Fase 3 — Catálogo de productos (60 min) — SIGUIENTE
+- [ ] `Header` con logo, carrito (badge de cantidad), dark mode toggle
 - [ ] `ProductCard` con imagen lazy, badge, CTA, rating, estado inventario
 - [ ] `ProductGrid` con layout responsivo (1/2/3/4 cols)
-- [ ] Skeleton loaders mientras carga
-- [ ] Empty state cuando no hay resultados
+- [ ] `CatalogPage` conectada a `useProducts` con skeletons y empty state
+- [ ] Tests de integración: ProductCard y CatalogPage
 
 ### Fase 4 — Sistema de filtros (45 min)
-- [ ] `filtersStore` Zustand
+- [ ] `filtersStore` Zustand — ✅ ya implementado, conectar a UI
 - [ ] `SearchBar` con debounce 300ms
-- [ ] `CategoryFilter` multi-select
+- [ ] `CategoryFilter` multi-select con checkboxes
 - [ ] `PriceRangeFilter` slider dual
 - [ ] `SortSelect` dropdown
 - [ ] `InventoryFilter` toggle
-- [ ] Filtros aplicados en query params URL (shareable links)
+- [ ] Filtros reflejados en URL query params (shareable links)
 - [ ] Tests de integración del sistema de filtros
 
 ### Fase 5 — Vista detalle del producto (45 min)
-- [ ] Ruta `/products/:slug`
 - [ ] Galería de imágenes con thumbnail selector
-- [ ] Selector de variantes (color/talla)
-- [ ] Rating display
+- [ ] Selector de variantes (color/talla) con stock por opción
+- [ ] Rating display expandido
 - [ ] Badge de stock
-- [ ] Botón agregar al carrito
-- [ ] Sección productos relacionados (carousel o grid)
+- [ ] Botón agregar al carrito con variantes seleccionadas
+- [ ] Sección de productos relacionados (grid 4 cols)
 
 ### Fase 6 — Carrito de compras (45 min)
-- [ ] `cartStore` Zustand con persistencia localStorage
-- [ ] `CartDrawer` deslizable desde la derecha
+- [ ] `cartStore` — ✅ ya implementado con persistencia localStorage
+- [ ] `CartDrawer` deslizable desde la derecha (slide-in-right animation)
 - [ ] `CartItem` con imagen, nombre, variantes, cantidad, precio
 - [ ] `QuantityControl` +/- con límite de stock
-- [ ] `CartSummary` con subtotal, envío, total
-- [ ] Animación al agregar ítem (badge counter)
-- [ ] Feedback visual "añadido al carrito"
+- [ ] `CartSummary` con subtotal, envío gratuito si > $500.000, total
+- [ ] Badge animado en icono de carrito
+- [ ] Toast/feedback visual "añadido al carrito"
 
 ### Fase 7 — Responsive + Accesibilidad (30 min)
 - [ ] Breakpoints: mobile (320px), tablet (768px), desktop (1280px)
 - [ ] Header con hamburger menu en mobile
-- [ ] Filtros en drawer en mobile
+- [ ] Filtros en drawer en mobile (no sidebar)
 - [ ] Focus states visibles en todos los interactivos
 - [ ] aria-labels en botones icon-only
 - [ ] Roles semánticos correctos (main, nav, aside, article)
 - [ ] Contraste WCAG AA mínimo
 
 ### Fase 8 — Performance (20 min)
-- [ ] Code splitting por rutas (lazy + Suspense)
+- [ ] Code splitting por rutas — ✅ lazy() ya en App.tsx
 - [ ] Imágenes con loading="lazy" + width/height definidos
-- [ ] Memoización de listas con useMemo
-- [ ] Evitar re-renders con React.memo en ProductCard
+- [ ] `React.memo` en ProductCard
+- [ ] `useMemo` para listas filtradas client-side
 - [ ] Verificar bundle size con `vite build --report`
 
 ### Fase 9 — Bonus (si sobra tiempo)
-- [ ] Dark mode con Tailwind `dark:` + localStorage
-- [ ] Skeleton loaders avanzados (shimmer animation)
+- [ ] Dark mode — ✅ uiStore.toggleDarkMode() ya implementado, conectar UI
+- [ ] Skeleton loaders — ✅ ya creados, conectar al catálogo
 - [ ] Infinite scroll en catálogo
 - [ ] Animaciones con Framer Motion
 - [ ] PWA manifest + service worker básico
