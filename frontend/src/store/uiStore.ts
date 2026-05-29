@@ -1,10 +1,12 @@
 import { create } from 'zustand'
+import type { Product } from '@/types/product'
 
 interface UIState {
   isMobileMenuOpen: boolean
   isFilterSidebarOpen: boolean
   isDarkMode: boolean
   toastMessage: string | null
+  quickViewProduct: Product | null
   openMobileMenu: () => void
   closeMobileMenu: () => void
   toggleMobileMenu: () => void
@@ -14,6 +16,8 @@ interface UIState {
   toggleDarkMode: () => void
   showToast: (message: string, durationMs?: number) => void
   hideToast: () => void
+  openQuickView: (product: Product) => void
+  closeQuickView: () => void
 }
 
 const getInitialDarkMode = () => {
@@ -30,6 +34,7 @@ export const useUIStore = create<UIState>()((set) => ({
   isFilterSidebarOpen: false,
   isDarkMode: getInitialDarkMode(),
   toastMessage: null,
+  quickViewProduct: null,
 
   openMobileMenu: () => set({ isMobileMenuOpen: true }),
   closeMobileMenu: () => set({ isMobileMenuOpen: false }),
@@ -57,4 +62,7 @@ export const useUIStore = create<UIState>()((set) => ({
     if (toastTimer) clearTimeout(toastTimer)
     set({ toastMessage: null })
   },
+
+  openQuickView: (product: Product) => set({ quickViewProduct: product }),
+  closeQuickView: () => set({ quickViewProduct: null }),
 }))
