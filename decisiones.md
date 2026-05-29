@@ -152,3 +152,159 @@
 **Razonamiento:** `picsum.photos` asigna fotografías aleatorias de naturaleza/paisajes sin importar el seed. Esto generaba la desincronización visual reportada (una laptop mostraba una cascada). `loremflickr` devuelve fotos de Flickr filtrando por keyword, por lo que `laptop,computer` muestra laptops reales. El parámetro `lock` hace la URL determinista.
 
 **Trade-off aceptado:** Depende de la disponibilidad de Flickr/loremflickr. Sin internet las imágenes no cargan (igual que cualquier CDN externo). Para producción real se usaría un CDN propio con imágenes de producto reales.
+
+---
+
+## Organización del proyecto
+
+El proyecto sigue una arquitectura **feature-first dentro de domain-first**:
+
+```
+src/
+├── api/        → Capa de acceso a datos (fetch + tipado de errores)
+├── store/      → Estado global Zustand por dominio
+├── hooks/      → Custom hooks: lógica reutilizable sin JSX
+├── types/      → Interfaces TypeScript compartidas entre capas
+├── utils/      → Funciones puras sin side-effects
+├── components/
+│   ├── ui/     → Design system: primitivos sin lógica de negocio
+│   ├── layout/ → Estructura de página (Header, PageWrapper)
+│   ├── product/→ Dominio producto
+│   ├── filters/→ Dominio filtros
+│   └── cart/   → Dominio carrito
+└── pages/      → Páginas lazy-loaded (ensamblado de componentes)
+```
+
+**Por qué esta estructura:** Separa claramente las capas (datos, estado, UI) y agrupa por dominio. Un componente nuevo de producto sabe exactamente dónde va sin ambigüedad.
+
+**Convenciones aplicadas:**
+- Un componente por archivo en su propio directorio (`ProductCard/ProductCard.tsx`)
+- Barrel export en `ui/index.ts` para importar desde un punto único
+- Alias `@/` para evitar imports relativos largos
+- Tipos en `/types/` separados por dominio (`product.ts`, `cart.ts`, `filters.ts`)
+
+---
+
+## Estrategias frontend
+
+### Renderizado
+SPA con code splitting por rutas via `React.lazy()`. El bundle inicial (~73 kB gzip) incluye solo React + Router + Zustand. Las páginas se cargan bajo demanda.
+
+### Patrones de componentes
+- **Composición sobre herencia**: los primitivos UI (`Button`, `Badge`, `Input`) se componen en componentes de dominio (`ProductCard`, `CartItem`)
+- **Container/Presenter**: las páginas leen estado y pasan datos como props a componentes presentacionales
+- **Render optimization**: `React.memo` + `useCallback` en la cadena `CatalogPage → ProductGrid → ProductCard`
+
+### URL como fuente de verdad para filtros
+Los filtros se serializan en la URL (query params) y se sincronizan bidireccionalmentevía `useUrlFiltersSync`. Shareables, persistentes en refresh y compatibles con el botón "Atrás".
+
+---
+
+## Performance
+
+### Bundle
+| Técnica | Implementación |
+|---|---|
+| Code splitting | `React.lazy()` en las 3 páginas |
+| Tree shaking | Vite + rollup elimina código no usado |
+| CSS purging | Tailwind → 34 kB / 6 kB gzip |
+
+### Imágenes
+- `loading="lazy"` en todas las imágenes del catálogo
+- `width` y `height` explícitos para prevenir CLS
+- `decoding="async"` en ProductGallery
+- Fallback SVG cuando la imagen falla
+
+### Re-renders
+- `React.memo(ProductCard)` — no re-renderiza al cambiar el carrito
+- `useCallback(addToCart)` — referencia estable
+- `useMemo(fetchKey)` — `JSON.stringify` solo corre cuando cambia un filtro
+
+### Requests
+- Debounce 300 ms en búsqueda
+- Cancelación de requests anteriores con flag `cancelled` en `useEffect`
+
+---
+
+## Accesibilidad
+
+### Estándares aplicados: WCAG 2.1 nivel AA
+
+| Área | Implementación |
+|---|---|
+| **Teclado** | Todos los interactivos: Tab/Enter/Escape |
+| **Focus visible** | `focus-visible:ring-2 ring-primary-500` global |
+| **ARIA** | `role="dialog"` + `aria-modal` en drawers; `aria-live="polite"` en cantidad carrito |
+| **Semántica** | `<main>`, `<header>`, `<nav>`, `<aside>`, `<footer>`, `<article>` |
+| **Imágenes** | `alt` descriptivo en productos; `aria-hidden` en decorativas |
+| **Formularios** | Labels con `htmlFor`/`aria-describedby`; `aria-invalid` en errores |
+
+### Decisiones específicas
+- Drawers usan CSS `translate` (no `display:none`) para mantener el árbol de accesibilidad
+- Skeleton loaders con `role="status"` para anunciar estado de carga a lectores de pantalla
+- Badge del carrito con `aria-hidden="true"`; el conteo real vive en texto dentro del drawer
+
+---
+
+## Testing
+
+### Estrategia
+**Prioridad: integración > unitario > E2E** (justificado por tiempo limitado).
+
+| Nivel | Herramienta | Qué cubre |
+|---|---|---|
+| Unitario | Vitest | Utilidades puras (formatPrice, cn, discountPercent) |
+| Integración | Vitest + RTL | Comportamiento de componentes con interacción real |
+| E2E | Playwright | Configurado, sin tests implementados |
+
+### Filosofía
+- Tests de comportamiento, no de implementación
+- Mocks mínimos: solo fetch API, router, stores externos
+- El `filtersStore` se usa real en tests de FilterSidebar
+
+### Cobertura actual
+```
+75/75 tests · 7 archivos
+Button (8) · RatingStars (5) · ProductCard (13)
+CatalogPage (6) · FilterSidebar (10)
+ProductDetailPage (17) · CartDrawer (15)
+```
+
+---
+
+## Qué haría con más tiempo
+
+En orden de impacto:
+
+**1. Tests E2E con Playwright**
+Playwright está configurado pero sin tests escritos. Flujos críticos:
+- Búsqueda → filtrado → agregar al carrito → verificar badge y subtotal
+- Detalle de producto → seleccionar variante → añadir → abrir drawer
+- Persistencia del carrito en localStorage entre recargas
+
+**2. Barra de búsqueda global en el header**
+Actualmente la búsqueda vive en el sidebar de filtros, invisible en mobile sin abrir el drawer. Una barra centrada en el header (estilo Amazon/MercadoLibre) es más descubrible y el punto de entrada principal para el usuario.
+
+**3. Infinite scroll en el catálogo**
+Reemplazar paginación por `IntersectionObserver`. Más moderno y fluido; está en los bonus solicitados.
+
+**4. Imágenes reales de producto**
+Las actuales son de loremflickr (fotos de Flickr por keyword). Con más tiempo usaría un CDN propio con fotos de fondo blanco, múltiples ángulos y consistencia visual —imprescindible en e-commerce real.
+
+**5. Lighthouse y Core Web Vitals**
+Correr Lighthouse en producción y optimizar hasta 90+ en las 4 métricas. El LCP mejoraría con `<link rel="preload">` para las primeras imágenes del catálogo.
+
+**6. Storybook para el design system**
+Documentar cada componente primitivo con sus variantes y estados. Facilita colaboración con diseñadores y hace el design system autónomo y mantenible.
+
+**7. Internacionalización (i18n)**
+`react-i18next` para soporte español/inglés. Toda la UI está en español hardcodeado.
+
+**8. Optimistic UI en el carrito**
+Mostrar el cambio inmediatamente sin esperar confirmación del servidor. En una app real con backend, la latencia haría notable la diferencia.
+
+**9. Service worker y modo offline**
+Cachear el catálogo con Workbox. El manifest PWA ya existe; solo falta el service worker.
+
+**10. Autenticación y checkout real**
+Login/registro, historial de pedidos, lista de deseos, integración con pasarela de pago (Stripe/PayU). El botón "Ir al checkout" es actualmente un placeholder.
