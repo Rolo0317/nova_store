@@ -1,6 +1,7 @@
 # Nova Store — Decisiones Técnicas
 
 > Documento de arquitectura y razonamiento · Prueba técnica Locatel · 2026
+> Última actualización: 2026-05-29
 
 ---
 
@@ -121,3 +122,33 @@
 **Razonamiento:** JSON Server no soporta lógica de negocio personalizada (filtrado multi-campo, paginación con metadatos `total`/`totalPages`, búsqueda en múltiples campos). El backend propio permite implementar exactamente los endpoints necesarios con los headers CORS correctos y la estructura de respuesta esperada por el frontend.
 
 **Trade-off aceptado:** Más código que mantener. Justificado porque el backend es pequeño (~200 líneas) y demuestra conocimiento de Node.js + Express.
+
+---
+
+## 13. Vercel como plataforma de despliegue
+
+**Decisión:** Despliegue del backend como función serverless en Vercel y del frontend como sitio estático Vite también en Vercel.
+
+**Razonamiento:** Vercel ofrece integración nativa con GitHub (deploy automático en cada push), soporte para TypeScript sin configuración adicional via `@vercel/node`, y un CDN global. Para el frontend Vite, el output estático en `dist/` se sirve directamente. Para el backend Express, `@vercel/node` compila el TypeScript con esbuild y envuelve el app exportado como función serverless.
+
+**Trade-off aceptado:** Las funciones serverless de Vercel tienen cold start de ~200-500 ms. Para una API de productos mock sin estado, esto es aceptable. Un servicio de larga ejecución (WebSockets, jobs) requeriría Railway o Render.
+
+---
+
+## 14. Dos proyectos separados en Vercel (no monorepo)
+
+**Decisión:** Frontend y backend se despliegan como proyectos Vercel independientes apuntando al mismo repositorio GitHub con diferentes `Root Directory`.
+
+**Razonamiento:** Vercel no soporta bien monorepos con múltiples servicios de diferente naturaleza (estático + serverless). Dos proyectos separados permiten variables de entorno independientes, dominios diferentes, y logs separados. El costo es idéntico en el plan gratuito.
+
+**Trade-off aceptado:** Dos URLs que gestionar. El CORS del backend debe actualizarse cuando cambia el dominio del frontend.
+
+---
+
+## 15. Imágenes de productos con loremflickr por keyword
+
+**Decisión:** Las imágenes de los 36 productos usan `https://loremflickr.com/{w}/{h}/{keyword}?lock={n}` en lugar de `picsum.photos` con seeds numéricos.
+
+**Razonamiento:** `picsum.photos` asigna fotografías aleatorias de naturaleza/paisajes sin importar el seed. Esto generaba la desincronización visual reportada (una laptop mostraba una cascada). `loremflickr` devuelve fotos de Flickr filtrando por keyword, por lo que `laptop,computer` muestra laptops reales. El parámetro `lock` hace la URL determinista.
+
+**Trade-off aceptado:** Depende de la disponibilidad de Flickr/loremflickr. Sin internet las imágenes no cargan (igual que cualquier CDN externo). Para producción real se usaría un CDN propio con imágenes de producto reales.
