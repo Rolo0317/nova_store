@@ -4,6 +4,7 @@ interface UIState {
   isMobileMenuOpen: boolean
   isFilterSidebarOpen: boolean
   isDarkMode: boolean
+  toastMessage: string | null
   openMobileMenu: () => void
   closeMobileMenu: () => void
   toggleMobileMenu: () => void
@@ -11,6 +12,8 @@ interface UIState {
   closeFilterSidebar: () => void
   toggleFilterSidebar: () => void
   toggleDarkMode: () => void
+  showToast: (message: string, durationMs?: number) => void
+  hideToast: () => void
 }
 
 const getInitialDarkMode = () => {
@@ -20,10 +23,13 @@ const getInitialDarkMode = () => {
   return window.matchMedia('(prefers-color-scheme: dark)').matches
 }
 
+let toastTimer: ReturnType<typeof setTimeout> | null = null
+
 export const useUIStore = create<UIState>()((set) => ({
   isMobileMenuOpen: false,
   isFilterSidebarOpen: false,
   isDarkMode: getInitialDarkMode(),
+  toastMessage: null,
 
   openMobileMenu: () => set({ isMobileMenuOpen: true }),
   closeMobileMenu: () => set({ isMobileMenuOpen: false }),
@@ -40,4 +46,15 @@ export const useUIStore = create<UIState>()((set) => ({
       document.documentElement.classList.toggle('dark', next)
       return { isDarkMode: next }
     }),
+
+  showToast: (message: string, durationMs = 2500) => {
+    if (toastTimer) clearTimeout(toastTimer)
+    set({ toastMessage: message })
+    toastTimer = setTimeout(() => set({ toastMessage: null }), durationMs)
+  },
+
+  hideToast: () => {
+    if (toastTimer) clearTimeout(toastTimer)
+    set({ toastMessage: null })
+  },
 }))
