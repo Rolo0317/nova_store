@@ -1,3 +1,4 @@
+import { useCallback, useMemo } from 'react'
 import Header from '@/components/layout/Header/Header'
 import FilterSidebar from '@/components/filters/FilterSidebar/FilterSidebar'
 import FilterDrawer from '@/components/filters/FilterDrawer/FilterDrawer'
@@ -19,16 +20,23 @@ export default function CatalogPage() {
     useFiltersStore()
   const { toggleFilterSidebar, isFilterSidebarOpen } = useUIStore()
 
-  const activeFilterCount =
-    (search ? 1 : 0) +
-    (categories.length > 0 ? 1 : 0) +
-    (priceRange[0] > 0 || priceRange[1] < 4_000_000 ? 1 : 0) +
-    (inventoryStatus !== 'all' ? 1 : 0) +
-    (sortBy !== 'newest' ? 1 : 0)
+  const activeFilterCount = useMemo(
+    () =>
+      (search ? 1 : 0) +
+      (categories.length > 0 ? 1 : 0) +
+      (priceRange[0] > 0 || priceRange[1] < 4_000_000 ? 1 : 0) +
+      (inventoryStatus !== 'all' ? 1 : 0) +
+      (sortBy !== 'newest' ? 1 : 0),
+    [search, categories, priceRange, inventoryStatus, sortBy],
+  )
 
-  const handleAddToCart = (product: Product) => {
-    addToCart(product)
-  }
+  const pageNumbers = useMemo(
+    () => Array.from({ length: totalPages }, (_, i) => i + 1),
+    [totalPages],
+  )
+
+  // Stable ref — addToCart from useCart is already wrapped in useCallback
+  const handleAddToCart = useCallback((product: Product) => addToCart(product), [addToCart])
 
   return (
     <div className="min-h-screen flex flex-col">
@@ -133,7 +141,7 @@ export default function CatalogPage() {
                 </Button>
 
                 <div className="flex items-center gap-1">
-                  {Array.from({ length: totalPages }, (_, i) => i + 1).map((p) => (
+                  {pageNumbers.map((p) => (
                     <button
                       key={p}
                       type="button"

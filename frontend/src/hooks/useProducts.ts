@@ -1,4 +1,4 @@
-import { useState, useEffect, useRef } from 'react'
+import { useState, useEffect, useRef, useMemo, useCallback } from 'react'
 import { productsApi } from '@/api/products'
 import { useFiltersStore } from '@/store/filtersStore'
 import { useDebounce } from './useDebounce'
@@ -22,8 +22,8 @@ export function useProducts(): UseProductsResult {
   const [error, setError] = useState<Error | null>(null)
   const [tick, setTick] = useState(0)
 
-  // Build stable key so we don't re-fetch on unrelated store changes
-  const fetchKey = JSON.stringify({
+  // Memoize the fetch key so JSON.stringify only runs when a relevant value changes
+  const fetchKey = useMemo(() => JSON.stringify({
     search: debouncedSearch,
     categories: filters.categories,
     priceRange: filters.priceRange,
@@ -31,7 +31,8 @@ export function useProducts(): UseProductsResult {
     sortBy: filters.sortBy,
     page: filters.page,
     tick,
-  })
+  // eslint-disable-next-line react-hooks/exhaustive-deps
+  }), [debouncedSearch, filters.categories, filters.priceRange, filters.inventoryStatus, filters.sortBy, filters.page, tick])
 
   const prevKeyRef = useRef<string>('')
 
@@ -71,12 +72,14 @@ export function useProducts(): UseProductsResult {
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [fetchKey])
 
+  const refetch = useCallback(() => setTick((t) => t + 1), [])
+
   return {
     products: data?.data ?? [],
     total: data?.total ?? 0,
     totalPages: data?.totalPages ?? 0,
     isLoading,
     error,
-    refetch: () => setTick((t) => t + 1),
+    refetch,
   }
 }

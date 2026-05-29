@@ -27,6 +27,9 @@ export default function ProductGallery({ images, productName }: ProductGalleryPr
             key={safeImages[activeIndex]}
             src={safeImages[activeIndex]}
             alt={`${productName} — imagen ${activeIndex + 1}`}
+            width={600}
+            height={600}
+            decoding="async"
             className="w-full h-full object-cover animate-fade-in"
             onError={() => setMainError(true)}
           />
@@ -67,6 +70,10 @@ export default function ProductGallery({ images, productName }: ProductGalleryPr
                   src={src}
                   alt=""
                   aria-hidden="true"
+                  loading="lazy"
+                  width={64}
+                  height={64}
+                  decoding="async"
                   className="w-full h-full object-cover"
                   onError={() => handleThumbError(i)}
                 />
