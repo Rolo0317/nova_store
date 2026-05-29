@@ -242,10 +242,21 @@ NODE_ENV=production
 
 ---
 
-## Decisiones técnicas
+## Tradeoffs principales
 
-Ver [decisiones.md](./decisiones.md) — 12 decisiones de arquitectura con razonamiento y trade-offs.
+| Decisión | Elegido | Alternativa descartada | Por qué |
+|---|---|---|---|
+| Framework | Vite + React SPA | Next.js | No requiere SSR; más fácil de dockerizar; foco en frontend puro |
+| Estado global | Zustand | Redux Toolkit | 1 kB gzip, cero boilerplate, API limpia con selectors |
+| Estilos | Tailwind CSS | CSS Modules / Styled Components | Velocidad de desarrollo, design tokens centralizados, purging |
+| Filtros | Sincronizados en URL | Solo en memoria | Shareables, persistentes en refresh, compatibles con botón Atrás |
+| CartDrawer | Global en App.tsx | Por página | Persiste entre rutas sin desmontarse |
+| FilterDrawer | En CatalogPage | Global | Solo relevante en catálogo; evita queries innecesarias en detalle |
+| Imágenes | loremflickr por keyword | picsum.photos numérico | picsum devuelve paisajes aleatorios; loremflickr filtra por contenido real |
+| Despliegue | Dos proyectos Vercel | Monorepo Vercel | Mejor aislamiento de configuraciones y variables de entorno |
+
+Ver [decisiones.md](./decisiones.md) para el razonamiento completo de cada decisión, incluyendo accesibilidad, performance, testing y qué haría con más tiempo.
 
 ## Uso de IA
 
-Ver [ia.md](./ia.md) — detalle de cómo se usó Claude Code en el desarrollo.
+Ver [ia.md](./ia.md) — prompts reales utilizados, qué fue generado con IA, qué fue modificado manualmente y reflexiones sobre el flujo de trabajo.
