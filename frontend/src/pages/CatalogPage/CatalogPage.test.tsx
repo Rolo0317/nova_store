@@ -28,6 +28,9 @@ vi.mock('@/store/uiStore', () => {
     toastMessage: null,
     showToast: vi.fn(),
     hideToast: vi.fn(),
+    quickViewProduct: null,
+    openQuickView: vi.fn(),
+    closeQuickView: vi.fn(),
   }
   return {
     useUIStore: (selector?: (s: typeof store) => unknown) =>

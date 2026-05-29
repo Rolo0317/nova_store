@@ -1,6 +1,23 @@
 import { Link } from 'react-router-dom'
 import { useUIStore } from '@/store/uiStore'
+import { useWishlistStore } from '@/store/wishlistStore'
 import CartIcon from './CartIcon'
+
+function WishlistIcon() {
+  const count = useWishlistStore((s) => s.count())
+  return (
+    <span className="relative">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth={1.8} className="w-5 h-5" aria-hidden="true">
+        <path strokeLinecap="round" strokeLinejoin="round" d="M21 8.25c0-2.485-2.099-4.5-4.688-4.5-1.935 0-3.597 1.126-4.312 2.733-.715-1.607-2.377-2.733-4.313-2.733C5.1 3.75 3 5.765 3 8.25c0 7.22 9 12 9 12s9-4.78 9-12Z" />
+      </svg>
+      {count > 0 && (
+        <span className="absolute -top-1 -right-1 min-w-[16px] h-4 px-0.5 rounded-full bg-red-500 text-white text-[9px] font-bold flex items-center justify-center">
+          {count > 9 ? '9+' : count}
+        </span>
+      )}
+    </span>
+  )
+}
 
 function ShieldLogo() {
   return (
@@ -46,6 +63,14 @@ export default function Header() {
 
         {/* Actions */}
         <div className="flex items-center gap-1">
+          {/* Favorites */}
+          <Link
+            to="/favorites"
+            aria-label={`Mis favoritos${useWishlistStore.getState().count() > 0 ? `, ${useWishlistStore.getState().count()} guardados` : ''}`}
+            className="relative p-2 rounded-lg text-slate-600 hover:text-red-500 hover:bg-red-50 dark:text-slate-400 dark:hover:text-red-400 dark:hover:bg-red-900/20 transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary-500 focus-visible:ring-offset-2"
+          >
+            <WishlistIcon />
+          </Link>
           {/* Dark mode toggle */}
           <button
             type="button"

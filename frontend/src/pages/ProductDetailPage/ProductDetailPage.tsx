@@ -1,6 +1,7 @@
-import { useState } from 'react'
+import { useState, useEffect } from 'react'
 import { useParams, Link } from 'react-router-dom'
 import Header from '@/components/layout/Header/Header'
+import { useRecentlyViewedStore } from '@/store/recentlyViewedStore'
 import ProductGallery from '@/components/product/ProductGallery/ProductGallery'
 import VariantSelector from '@/components/product/VariantSelector/VariantSelector'
 import ProductGrid from '@/components/product/ProductGrid/ProductGrid'
@@ -13,6 +14,15 @@ export default function ProductDetailPage() {
   const { slug = '' } = useParams()
   const { product, related, isLoading, error } = useProduct(slug)
   const { addToCart } = useCart()
+  const addToRecentlyViewed = useRecentlyViewedStore((s) => s.add)
+  const recentlyViewed = useRecentlyViewedStore((s) =>
+    s.products.filter((p) => p.id !== product?.id).slice(0, 4),
+  )
+
+  // Registra el producto como visto al cargar
+  useEffect(() => {
+    if (product) addToRecentlyViewed(product)
+  }, [product, addToRecentlyViewed])
 
   // Track selected variant per type
   const [selectedVariants, setSelectedVariants] = useState<Record<string, string>>({})
@@ -226,6 +236,24 @@ export default function ProductDetailPage() {
                 </h2>
                 <ProductGrid
                   products={related}
+                  isLoading={false}
+                  skeletonCount={4}
+                  onAddToCart={(p) => addToCart(p)}
+                />
+              </section>
+            )}
+
+            {/* Recently viewed */}
+            {recentlyViewed.length > 0 && (
+              <section className="mt-16" aria-label="Vistos recientemente">
+                <h2 className="text-xl font-bold text-slate-900 dark:text-white mb-6 flex items-center gap-2">
+                  <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" strokeWidth={1.5} stroke="currentColor" className="w-5 h-5 text-slate-400" aria-hidden="true">
+                    <path strokeLinecap="round" strokeLinejoin="round" d="M12 6v6h4.5m4.5 0a9 9 0 1 1-18 0 9 9 0 0 1 18 0Z" />
+                  </svg>
+                  Vistos recientemente
+                </h2>
+                <ProductGrid
+                  products={recentlyViewed}
                   isLoading={false}
                   skeletonCount={4}
                   onAddToCart={(p) => addToCart(p)}
