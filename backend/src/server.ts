@@ -4,7 +4,6 @@ import productsRouter from './routes/products.js'
 import categoriesRouter from './routes/categories.js'
 
 const app = express()
-const PORT = process.env.PORT ?? 3001
 
 app.use(corsMiddleware)
 app.use(express.json())
@@ -20,6 +19,13 @@ app.use((_req, res) => {
   res.status(404).json({ error: 'Not found' })
 })
 
-app.listen(PORT, () => {
-  console.log(`Nova Store API running on http://localhost:${PORT}`)
-})
+// Solo arranca el servidor HTTP en desarrollo local.
+// En Vercel el runtime serverless importa `app` directamente.
+if (!process.env.VERCEL) {
+  const PORT = process.env.PORT ?? 3001
+  app.listen(PORT, () => {
+    console.log(`Nova Store API running on http://localhost:${PORT}`)
+  })
+}
+
+export default app
