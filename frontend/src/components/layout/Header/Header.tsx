@@ -2,6 +2,22 @@ import { Link } from 'react-router-dom'
 import { useUIStore } from '@/store/uiStore'
 import CartIcon from './CartIcon'
 
+function ShieldLogo() {
+  return (
+    <svg width="36" height="36" viewBox="0 0 36 36" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+      <path d="M18 2L32 8.5V21C32 28.5 26 33.5 18 35.5C10 33.5 4 28.5 4 21V8.5L18 2Z" fill="#0d47a1"/>
+      <path d="M18 5L30 11V21C30 27.5 24.5 32 18 34C11.5 32 6 27.5 6 21V11L18 5Z" fill="#1565C0"/>
+      <path d="M18 5L30 11V14L6 14V11L18 5Z" fill="#1976D2" fill-opacity="0.5"/>
+      <line x1="7" y1="19.5" x2="29" y2="19.5" stroke="#42A5F5" stroke-width="0.8" stroke-opacity="0.5"/>
+      <circle cx="7" cy="19.5" r="1.3" fill="#64B5F6"/>
+      <circle cx="29" cy="19.5" r="1.3" fill="#64B5F6"/>
+      <path d="M10.5 27V14.5H14L22 23.5V14.5H25.5V27H22L14 18V27H10.5Z" fill="white"/>
+      <path d="M22.5 10L27.5 10L27.5 15" stroke="#90CAF9" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+      <line x1="22.5" y1="10" x2="27.5" y2="15" stroke="#90CAF9" stroke-width="1.8" stroke-linecap="round"/>
+    </svg>
+  )
+}
+
 export default function Header() {
   const { isDarkMode, toggleDarkMode, isMobileMenuOpen, toggleMobileMenu, closeMobileMenu } =
     useUIStore()
@@ -13,15 +29,19 @@ export default function Header() {
         {/* Logo */}
         <Link
           to="/"
-          className="flex items-center gap-2 flex-shrink-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary-500 focus-visible:ring-offset-2 rounded-lg"
+          className="flex items-center gap-2.5 flex-shrink-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary-500 focus-visible:ring-offset-2 rounded-lg"
           aria-label="Nova Store — ir al catálogo"
         >
-          <span className="w-8 h-8 rounded-lg bg-primary-500 flex items-center justify-center text-white font-bold text-sm select-none">
-            N
-          </span>
-          <span className="font-bold text-lg text-slate-900 dark:text-white tracking-tight hidden sm:block">
-            Nova Store
-          </span>
+          <ShieldLogo />
+          <div className="hidden sm:flex flex-col leading-none gap-0.5">
+            <span className="font-bold text-[17px] tracking-tight leading-none">
+              <span className="text-[#1565C0] dark:text-blue-400">Nova</span>
+              <span className="text-slate-700 dark:text-slate-300"> Store</span>
+            </span>
+            <span className="text-[9.5px] text-slate-400 dark:text-slate-500 font-normal tracking-wider uppercase">
+              Prueba Técnica · Locatel
+            </span>
+          </div>
         </Link>
 
         {/* Actions */}
@@ -69,7 +89,7 @@ export default function Header() {
         </div>
       </div>
 
-      {/* Mobile nav panel — expands below the header row */}
+      {/* Mobile nav panel */}
       {isMobileMenuOpen && (
         <nav
           id="mobile-nav"

@@ -24,8 +24,10 @@ export interface Product {
   createdAt: string
 }
 
-const img = (seed: number, w = 600, h = 600) =>
-  `https://picsum.photos/seed/${seed}/${w}/${h}`
+// loremflickr returns real Flickr photos matching the keyword.
+// The `lock` parameter makes the URL deterministic (same image every request).
+const img = (keyword: string, lock: number, w = 600, h = 600) =>
+  `https://loremflickr.com/${w}/${h}/${keyword}?lock=${lock}`
 
 export const products: Product[] = [
   // ── ELECTRÓNICA ──────────────────────────────────────────────────────
@@ -39,7 +41,7 @@ export const products: Product[] = [
     price: 3499000,
     originalPrice: 3999000,
     category: 'electronica',
-    images: [img(10), img(11), img(12)],
+    images: [img('laptop,computer', 1), img('laptop,keyboard', 2), img('notebook,ultrabook', 3)],
     rating: { average: 4.7, count: 238 },
     inventory: { status: 'in_stock', quantity: 15 },
     variants: [
@@ -76,7 +78,7 @@ export const products: Product[] = [
     price: 549000,
     originalPrice: 649000,
     category: 'electronica',
-    images: [img(20), img(21), img(22)],
+    images: [img('headphones,audio', 4), img('wireless,headphones', 5), img('headphones,music', 6)],
     rating: { average: 4.5, count: 512 },
     inventory: { status: 'in_stock', quantity: 42 },
     variants: [
@@ -104,7 +106,7 @@ export const products: Product[] = [
       'El Vita Series 4 monitoriza frecuencia cardíaca, SpO2, estrés y sueño en tiempo real. Con GPS integrado, seguimiento de más de 50 deportes y resistencia al agua 5ATM. La pantalla AMOLED siempre activa es legible incluso bajo el sol directo.',
     price: 899000,
     category: 'electronica',
-    images: [img(30), img(31), img(32)],
+    images: [img('smartwatch,wrist', 7), img('fitness,tracker', 8), img('smart,watch', 9)],
     rating: { average: 4.3, count: 189 },
     inventory: { status: 'low_stock', quantity: 5 },
     variants: [
@@ -139,7 +141,7 @@ export const products: Product[] = [
       'El TacType 65% ofrece switches óptico-mecánicos con actuation de 1.5mm para máxima velocidad de respuesta. La placa flotante amortigua el sonido y mejora la experiencia de escritura. Compatible con Windows y macOS, con software de configuración RGB y remapeo de teclas.',
     price: 349000,
     category: 'electronica',
-    images: [img(40), img(41), img(42)],
+    images: [img('mechanical,keyboard', 10), img('gaming,keyboard', 11), img('keyboard,rgb', 12)],
     rating: { average: 4.8, count: 345 },
     inventory: { status: 'in_stock', quantity: 30 },
     variants: [
@@ -168,7 +170,7 @@ export const products: Product[] = [
     price: 1899000,
     originalPrice: 2199000,
     category: 'electronica',
-    images: [img(50), img(51), img(52)],
+    images: [img('computer,monitor', 13), img('screen,display', 14), img('4k,monitor', 15)],
     rating: { average: 4.6, count: 97 },
     inventory: { status: 'in_stock', quantity: 8 },
     variants: [],
@@ -186,7 +188,7 @@ export const products: Product[] = [
       'La StreamCam 4K utiliza un sensor de 1/2.8" con apertura f/2.0 para capturar imágenes nítidas incluso con poca luz. Su autoenfoque AI detecta y sigue tu rostro automáticamente. El micrófono dual con reducción de ruido garantiza audio cristalino sin accesorios adicionales.',
     price: 449000,
     category: 'electronica',
-    images: [img(60), img(61), img(62)],
+    images: [img('webcam,camera', 16), img('video,camera', 17), img('streaming,setup', 18)],
     rating: { average: 4.2, count: 63 },
     inventory: { status: 'out_of_stock', quantity: 0 },
     variants: [],
@@ -205,7 +207,7 @@ export const products: Product[] = [
     price: 1299000,
     originalPrice: 1499000,
     category: 'electronica',
-    images: [img(70), img(71), img(72)],
+    images: [img('tablet,drawing', 19), img('digital,tablet', 20), img('ipad,stylus', 21)],
     rating: { average: 4.4, count: 154 },
     inventory: { status: 'low_stock', quantity: 3 },
     variants: [
@@ -232,7 +234,7 @@ export const products: Product[] = [
       'El SoundWave+ cuenta con dos drivers de alta excursión y un radiador pasivo que reproduce bajos profundos sorprendentes para su tamaño. Con certificación IPX7, puedes llevarlo a la piscina o la playa sin preocupaciones. La carga inalámbrica hace que mantenerlo cargado sea más fácil que nunca.',
     price: 299000,
     category: 'electronica',
-    images: [img(80), img(81), img(82)],
+    images: [img('bluetooth,speaker', 22), img('portable,speaker', 23), img('wireless,audio', 24)],
     rating: { average: 4.5, count: 421 },
     inventory: { status: 'in_stock', quantity: 60 },
     variants: [
@@ -263,7 +265,7 @@ export const products: Product[] = [
     price: 189000,
     originalPrice: 229000,
     category: 'ropa',
-    images: [img(90), img(91), img(92)],
+    images: [img('hoodie,fashion', 25), img('sweatshirt,streetwear', 26), img('urban,hoodie', 27)],
     rating: { average: 4.6, count: 203 },
     inventory: { status: 'in_stock', quantity: 45 },
     variants: [
@@ -302,7 +304,7 @@ export const products: Product[] = [
       'Fabricados con denim selvavertical japonés de 12oz con 2% elastano para movilidad perfecta. El tratamiento de lavado stone-wash da un aspecto envejecido natural y auténtico. Bolsillos reforzados con remaches de cobre y costuras en contraste marcan la calidad en cada detalle.',
     price: 249000,
     category: 'ropa',
-    images: [img(100), img(101), img(102)],
+    images: [img('jeans,denim', 28), img('blue,jeans', 29), img('fashion,pants', 30)],
     rating: { average: 4.4, count: 178 },
     inventory: { status: 'in_stock', quantity: 38 },
     variants: [
@@ -333,7 +335,7 @@ export const products: Product[] = [
     price: 359000,
     originalPrice: 420000,
     category: 'ropa',
-    images: [img(110), img(111), img(112)],
+    images: [img('bomber,jacket', 31), img('fashion,jacket', 32), img('outerwear,coat', 33)],
     rating: { average: 4.7, count: 124 },
     inventory: { status: 'low_stock', quantity: 6 },
     variants: [
@@ -370,7 +372,7 @@ export const products: Product[] = [
       'El pack esencial que toda persona necesita. Tres camisetas de cuello redondo confeccionadas en algodón Supima peinado de 180g/m2, suave al tacto y con excelente retención de forma tras el lavado. Disponibles en blanco, negro y gris.',
     price: 129000,
     category: 'ropa',
-    images: [img(120), img(121), img(122)],
+    images: [img('tshirt,cotton', 34), img('white,shirt', 35), img('basic,tshirt', 36)],
     rating: { average: 4.5, count: 567 },
     inventory: { status: 'in_stock', quantity: 100 },
     variants: [
@@ -400,7 +402,7 @@ export const products: Product[] = [
     price: 429000,
     originalPrice: 499000,
     category: 'ropa',
-    images: [img(130), img(131), img(132)],
+    images: [img('running,shoes', 37), img('sneakers,sport', 38), img('athletic,shoes', 39)],
     rating: { average: 4.6, count: 289 },
     inventory: { status: 'in_stock', quantity: 24 },
     variants: [
@@ -439,7 +441,7 @@ export const products: Product[] = [
       'Fabricado en nylon ripstop de 70D tratado DWR, el Cargo Técnico pesa solo 280g y repele la lluvia ligera. Sus 8 bolsillos estratégicamente ubicados, incluidos dos bolsillos con cierre, ofrecen organización sin comprometer la movilidad. Ideal para aventuras urbanas o outdoor.',
     price: 289000,
     category: 'ropa',
-    images: [img(140), img(141), img(142)],
+    images: [img('cargo,pants', 40), img('outdoor,trousers', 41), img('technical,pants', 42)],
     rating: { average: 4.3, count: 92 },
     inventory: { status: 'in_stock', quantity: 18 },
     variants: [
@@ -477,7 +479,7 @@ export const products: Product[] = [
       'El Vestido Linen Flow está confeccionado en lino 100% europeo de alta calidad que mejora con cada lavado. Su corte midi con escote cuadrado y manga abullonada lo hacen versátil: va igual de bien en brunch de fin de semana que en reunión informal de trabajo.',
     price: 219000,
     category: 'ropa',
-    images: [img(150), img(151), img(152)],
+    images: [img('summer,dress', 43), img('linen,dress', 44), img('fashion,dress', 45)],
     rating: { average: 4.8, count: 312 },
     inventory: { status: 'in_stock', quantity: 22 },
     variants: [
@@ -518,7 +520,7 @@ export const products: Product[] = [
     price: 389000,
     originalPrice: 459000,
     category: 'hogar',
-    images: [img(160), img(161), img(162)],
+    images: [img('floor,lamp', 46), img('interior,lighting', 47), img('home,lamp', 48)],
     rating: { average: 4.4, count: 87 },
     inventory: { status: 'in_stock', quantity: 12 },
     variants: [
@@ -546,7 +548,7 @@ export const products: Product[] = [
       'Cada cuchillo del set Damascus es forjado manualmente por artesanos en Sakai, Japón. El núcleo de acero VG-10 de alta dureza (62 HRC) rodeado de 67 capas de acero damasco garantiza un filo excepcional y durabilidad superior. Los mangos de pakkawood ofrecen agarre seguro y aspecto premium.',
     price: 899000,
     category: 'hogar',
-    images: [img(170), img(171), img(172)],
+    images: [img('chef,knife', 49), img('kitchen,knives', 50), img('cooking,knife', 51)],
     rating: { average: 4.9, count: 156 },
     inventory: { status: 'in_stock', quantity: 9 },
     variants: [],
@@ -565,7 +567,7 @@ export const products: Product[] = [
     price: 1499000,
     originalPrice: 1799000,
     category: 'hogar',
-    images: [img(180), img(181), img(182)],
+    images: [img('office,chair', 52), img('ergonomic,chair', 53), img('desk,chair', 54)],
     rating: { average: 4.6, count: 234 },
     inventory: { status: 'low_stock', quantity: 4 },
     variants: [
@@ -593,7 +595,7 @@ export const products: Product[] = [
       'La Prensa Francesa Nordic combina funcionalidad con diseño escandinavo. Su cuerpo de vidrio borosilicato de doble pared mantiene el café caliente hasta 2 horas sin necesidad de fuente de calor. El filtro de acero inoxidable de triple malla garantiza una infusión limpia y sin residuos.',
     price: 189000,
     category: 'hogar',
-    images: [img(190), img(191), img(192)],
+    images: [img('french,press', 55), img('coffee,maker', 56), img('coffee,brew', 57)],
     rating: { average: 4.5, count: 387 },
     inventory: { status: 'in_stock', quantity: 35 },
     variants: [
@@ -620,7 +622,7 @@ export const products: Product[] = [
       'El sistema modular Bamboo transforma cualquier espacio en un lugar ordenado y estético. Las piezas encajan entre sí sin herramientas, permitiendo infinitas configuraciones. El bambú FSC certificado es un material naturalmente antimicrobiano, resistente y de bajo impacto ambiental.',
     price: 149000,
     category: 'hogar',
-    images: [img(200), img(201), img(202)],
+    images: [img('bamboo,organizer', 58), img('desk,organizer', 59), img('bamboo,storage', 60)],
     rating: { average: 4.3, count: 142 },
     inventory: { status: 'in_stock', quantity: 50 },
     variants: [
@@ -647,7 +649,7 @@ export const products: Product[] = [
       'El Ficus artificial de 120cm está fabricado con hojas de polietileno de alta densidad que imitan a la perfección las hojas naturales. A diferencia de las plantas reales, no necesita riego ni luz solar. El tronco de madera natural y la maceta de cerámica incluida completan el aspecto auténtico.',
     price: 259000,
     category: 'hogar',
-    images: [img(210), img(211), img(212)],
+    images: [img('indoor,plant', 61), img('tropical,plant', 62), img('green,plant', 63)],
     rating: { average: 4.2, count: 78 },
     inventory: { status: 'out_of_stock', quantity: 0 },
     variants: [],
@@ -668,7 +670,7 @@ export const products: Product[] = [
     price: 129000,
     originalPrice: 159000,
     category: 'deportes',
-    images: [img(220), img(221), img(222)],
+    images: [img('yoga,mat', 64), img('exercise,mat', 65), img('fitness,yoga', 66)],
     rating: { average: 4.7, count: 445 },
     inventory: { status: 'in_stock', quantity: 80 },
     variants: [
@@ -697,7 +699,7 @@ export const products: Product[] = [
       'Las mancuernas ajustables reemplazan un set completo de 15 pares con un sistema de ajuste de peso rápido por dial. El rango de 5 a 25kg en incrementos de 2.5kg se ajusta en menos de 5 segundos. El revestimiento de uretano protege el suelo y reduce el ruido en ejercicio en casa.',
     price: 899000,
     category: 'deportes',
-    images: [img(230), img(231), img(232)],
+    images: [img('dumbbells,weights', 67), img('gym,equipment', 68), img('fitness,weights', 69)],
     rating: { average: 4.8, count: 192 },
     inventory: { status: 'low_stock', quantity: 7 },
     variants: [],
@@ -715,7 +717,7 @@ export const products: Product[] = [
       'La Pro Speed está diseñada para atletas que practican CrossFit y doble salto. El cable de acero recubierto de PVC de 3mm y los rodamientos de bolas de precisión garantizan una rotación suave y rápida. Los mangos ergonómicos de aluminio CNC absorben vibraciones y ofrecen grip seguro.',
     price: 89000,
     category: 'deportes',
-    images: [img(240), img(241), img(242)],
+    images: [img('jump,rope', 70), img('crossfit,training', 71), img('skipping,rope', 72)],
     rating: { average: 4.5, count: 263 },
     inventory: { status: 'in_stock', quantity: 120 },
     variants: [
@@ -743,7 +745,7 @@ export const products: Product[] = [
     price: 119000,
     originalPrice: 149000,
     category: 'deportes',
-    images: [img(250), img(251), img(252)],
+    images: [img('water,bottle', 73), img('sport,bottle', 74), img('hydration,flask', 75)],
     rating: { average: 4.6, count: 892 },
     inventory: { status: 'in_stock', quantity: 150 },
     variants: [
@@ -772,7 +774,7 @@ export const products: Product[] = [
       'El set incluye 5 bandas de látex natural de diferente grosor (resistencias de 10, 20, 30, 40 y 50kg) para un entrenamiento funcional completo. Cada banda tiene 200cm de largo y viene con instrucciones de 30 ejercicios. Porta-bandas incluido.',
     price: 79000,
     category: 'deportes',
-    images: [img(260), img(261), img(262)],
+    images: [img('resistance,bands', 76), img('fitness,bands', 77), img('exercise,resistance', 78)],
     rating: { average: 4.4, count: 334 },
     inventory: { status: 'in_stock', quantity: 200 },
     variants: [],
@@ -792,7 +794,7 @@ export const products: Product[] = [
       'Con más de 15 millones de copias vendidas, Atomic Habits es el libro de productividad más leído de la última década. Clear explica con ciencia y ejemplos prácticos cómo los pequeños hábitos compuestos generan resultados extraordinarios. Incluye el sistema de los "4 levers" para construir buenos hábitos y romper los malos.',
     price: 59000,
     category: 'libros',
-    images: [img(270), img(271), img(272)],
+    images: [img('book,reading', 79), img('lifestyle,book', 80), img('bestseller,book', 81)],
     rating: { average: 4.9, count: 1243 },
     inventory: { status: 'in_stock', quantity: 80 },
     variants: [
@@ -819,7 +821,7 @@ export const products: Product[] = [
       'Uncle Bob comparte décadas de experiencia en este libro que se ha convertido en lectura obligada para desarrolladores de software. Aprende principios, patrones y prácticas para escribir código limpio, desde nombres significativos hasta refactoring sistemático. Incluye casos de estudio con refactoring completo.',
     price: 89000,
     category: 'libros',
-    images: [img(280), img(281), img(282)],
+    images: [img('programming,book', 82), img('coding,technology', 83), img('software,engineering', 84)],
     rating: { average: 4.7, count: 678 },
     inventory: { status: 'in_stock', quantity: 45 },
     variants: [
@@ -847,7 +849,7 @@ export const products: Product[] = [
     price: 65000,
     originalPrice: 79000,
     category: 'libros',
-    images: [img(290), img(291), img(292)],
+    images: [img('history,book', 85), img('world,history', 86), img('anthropology,book', 87)],
     rating: { average: 4.8, count: 2100 },
     inventory: { status: 'in_stock', quantity: 95 },
     variants: [
@@ -874,7 +876,7 @@ export const products: Product[] = [
       'Guía completa que cubre desde investigación de usuarios hasta sistemas de diseño escalables. Incluye metodologías de Design Thinking, wireframing, prototipado y pruebas de usabilidad. Con más de 200 casos de estudio de productos reales de empresas como Airbnb, Spotify y Google.',
     price: 79000,
     category: 'libros',
-    images: [img(300), img(301), img(302)],
+    images: [img('design,book', 88), img('ux,design', 89), img('user,interface,book', 90)],
     rating: { average: 4.5, count: 234 },
     inventory: { status: 'low_stock', quantity: 8 },
     variants: [
@@ -901,7 +903,7 @@ export const products: Product[] = [
       'Actualizado en su 20 aniversario, The Pragmatic Programmer sigue siendo la guía más influyente para convertirse en un mejor desarrollador de software. Hunt y Thomas comparten lecciones sobre carrera, código, comunicación y mantenibilidad que trascienden lenguajes y frameworks.',
     price: 95000,
     category: 'libros',
-    images: [img(310), img(311), img(312)],
+    images: [img('technology,book', 91), img('developer,programming', 92), img('software,developer', 93)],
     rating: { average: 4.8, count: 445 },
     inventory: { status: 'in_stock', quantity: 32 },
     variants: [
@@ -931,7 +933,7 @@ export const products: Product[] = [
     price: 199000,
     originalPrice: 249000,
     category: 'accesorios',
-    images: [img(320), img(321), img(322)],
+    images: [img('backpack,laptop', 94), img('travel,backpack', 95), img('urban,backpack', 96)],
     rating: { average: 4.6, count: 378 },
     inventory: { status: 'in_stock', quantity: 55 },
     variants: [
@@ -959,7 +961,7 @@ export const products: Product[] = [
       'La cartera Slim Bifold está confeccionada en cuero vacuno full-grain de curtición vegetal que mejora con el uso. Su estructura minimalista cabe hasta 6 tarjetas y billetes sin crear bulto en el bolsillo trasero. El revestimiento de aluminio RFID protege tus tarjetas de lectura no autorizada.',
     price: 139000,
     category: 'accesorios',
-    images: [img(330), img(331), img(332)],
+    images: [img('leather,wallet', 97), img('slim,wallet', 98), img('card,wallet', 99)],
     rating: { average: 4.5, count: 219 },
     inventory: { status: 'in_stock', quantity: 40 },
     variants: [
@@ -988,7 +990,7 @@ export const products: Product[] = [
     price: 249000,
     originalPrice: 299000,
     category: 'accesorios',
-    images: [img(340), img(341), img(342)],
+    images: [img('aviator,sunglasses', 100), img('polarized,sunglasses', 101), img('fashion,sunglasses', 102)],
     rating: { average: 4.4, count: 167 },
     inventory: { status: 'in_stock', quantity: 28 },
     variants: [
@@ -1016,7 +1018,7 @@ export const products: Product[] = [
       'Cada pulsera está hecha a mano con piedras naturales de lava volcánica y ónix negro pulido enfiladas en cordón elástico de alta resistencia. Las piedras de lava son porosas y pueden usarse con aceites esenciales como difusor personal. Talla ajustable de 16 a 20cm.',
     price: 69000,
     category: 'accesorios',
-    images: [img(350), img(351), img(352)],
+    images: [img('bracelet,jewelry', 103), img('beaded,bracelet', 104), img('stone,jewelry', 105)],
     rating: { average: 4.3, count: 98 },
     inventory: { status: 'out_of_stock', quantity: 0 },
     variants: [],
@@ -1035,7 +1037,7 @@ export const products: Product[] = [
     price: 299000,
     originalPrice: 360000,
     category: 'accesorios',
-    images: [img(360), img(361), img(362)],
+    images: [img('perfume,bottle', 106), img('fragrance,cologne', 107), img('luxury,perfume', 108)],
     rating: { average: 4.7, count: 203 },
     inventory: { status: 'in_stock', quantity: 18 },
     variants: [

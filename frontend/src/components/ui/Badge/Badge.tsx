@@ -11,7 +11,7 @@ interface ProductBadgeProps {
 const productBadgeConfig: Record<ProductBadge, { label: string; className: string }> = {
   new:     { label: 'Nuevo',    className: 'bg-primary-500 text-white' },
   sale:    { label: 'Oferta',   className: 'bg-accent-400 text-white' },
-  hot:     { label: '🔥 Hot',   className: 'bg-amber-500 text-white' },
+  hot:     { label: 'Hot',       className: 'bg-amber-500 text-white' },
   limited: { label: 'Limitado', className: 'bg-violet-600 text-white' },
 }
 
