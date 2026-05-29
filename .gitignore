@@ -50,3 +50,6 @@ Thumbs.db
 # Skills instaladas localmente
 .agents/
 skills-lock.json
+
+# Documentos personales (no para el repo)
+GUION_PRESENTACION.md
