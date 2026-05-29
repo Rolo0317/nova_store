@@ -264,10 +264,17 @@ Los filtros se serializan en la URL (query params) y se sincronizan bidirecciona
 
 ### Cobertura actual
 ```
-75/75 tests · 7 archivos
-Button (8) · RatingStars (5) · ProductCard (13)
-CatalogPage (6) · FilterSidebar (10)
-ProductDetailPage (17) · CartDrawer (15)
+Unitarios e integración — Vitest + RTL: 75/75 · 7 archivos
+  Button (8) · RatingStars (5) · ProductCard (13)
+  CatalogPage (6) · FilterSidebar (10)
+  ProductDetailPage (17) · CartDrawer (15)
+
+E2E — Playwright: 25/25 · 3 archivos · Chromium + Mobile Chrome
+  catalog.spec.ts        (8)  carga inicial sin interacción, filtros, búsqueda,
+                               URL sync, mobile drawer, empty state, navegación
+  product-detail.spec.ts (9)  galería, breadcrumb, carrito, favoritos, vistos recientemente
+  cart.spec.ts           (8)  agregar/eliminar/cantidad, persistencia localStorage,
+                               envío gratis, Quick View modal, Escape key
 ```
 
 ---
@@ -276,13 +283,13 @@ ProductDetailPage (17) · CartDrawer (15)
 
 En orden de impacto:
 
-**1. Tests E2E con Playwright**
+**1. Barra de búsqueda global en el header**
 Playwright está configurado pero sin tests escritos. Flujos críticos:
 - Búsqueda → filtrado → agregar al carrito → verificar badge y subtotal
 - Detalle de producto → seleccionar variante → añadir → abrir drawer
 - Persistencia del carrito en localStorage entre recargas
 
-**2. Barra de búsqueda global en el header**
+**2. Infinite scroll en el catálogo**
 Actualmente la búsqueda vive en el sidebar de filtros, invisible en mobile sin abrir el drawer. Una barra centrada en el header (estilo Amazon/MercadoLibre) es más descubrible y el punto de entrada principal para el usuario.
 
 **3. Infinite scroll en el catálogo**
