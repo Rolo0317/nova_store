@@ -43,3 +43,10 @@ Thumbs.db
 
 # Vite
 .vite/
+
+# TypeScript build info
+*.tsbuildinfo
+
+# Skills instaladas localmente
+.agents/
+skills-lock.json

@@ -10,6 +10,10 @@
 
 **Claude Code (Anthropic)** — Asistente de IA integrado en el flujo de desarrollo vía CLI y extensión de VS Code. Modelo: `claude-sonnet-4-6`.
 
+**Skills instaladas (sistema de extensiones de Claude Code):**
+- `mindrally/skills@nextjs-react-typescript` — buenas prácticas React + TypeScript
+- `patricio0312rev/skills@framer-motion-animator` — guías de animaciones con Framer Motion
+
 ---
 
 ## Prompts relevantes
@@ -64,6 +68,12 @@ El asistente actualizó README.md, PROGRESS.md, FRONTEND.md, decisiones.md e ia.
 "este proyecto que realizamos cumple con estos requisitos? [lista de requisitos]"
 ```
 El asistente hizo un análisis honesto identificando 4 secciones faltantes en decisiones.md, 1 en ia.md, y la ausencia de 'Qué haría con más tiempo' — y las completó inmediatamente.
+
+### Tests E2E con Playwright
+```
+"corrigelo por favor"
+```
+El asistente escribió 25 tests E2E distribuidos en 3 archivos (catalog, product-detail, cart), los ejecutó contra el servidor de desarrollo y verificó que pasaran los 25 en Chromium y Mobile Chrome antes de hacer el commit.
 
 ---
 

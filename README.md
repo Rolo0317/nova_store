@@ -201,7 +201,7 @@ nova_store/
 ## Tests
 
 ```
-75/75 tests en 7 archivos:
+Unitarios e integración — Vitest + RTL: 75/75  (7 archivos)
 
   Button.test.tsx             8   variantes, tamaños, loading, disabled
   RatingStars.test.tsx        5   media estrella, aria-label, conteo
@@ -210,6 +210,16 @@ nova_store/
   FilterSidebar.test.tsx     10   categorías, precio, disponibilidad, debounce
   ProductDetailPage.test.tsx 17   variantes, carrito, galería, relacionados
   CartDrawer.test.tsx        15   apertura/cierre, CRUD items, envío gratis
+
+E2E — Playwright: 25/25  (3 archivos · Chromium + Mobile Chrome)
+
+  catalog.spec.ts         8   carga inicial sin interacción, filtros, búsqueda,
+                               URL sync, mobile drawer, empty state, navegación
+  product-detail.spec.ts  9   galería, breadcrumb, carrito, favoritos, vistos recientemente
+  cart.spec.ts            8   agregar/eliminar/cantidades, persistencia localStorage,
+                               envío gratis, Quick View modal, Escape key
+─────────────────────────────────────────────────
+Total: 100/100 tests
 ```
 
 ---
