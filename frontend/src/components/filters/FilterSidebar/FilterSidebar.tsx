@@ -17,6 +17,10 @@ function useActiveFilterCount() {
   return count
 }
 
+interface FilterSidebarProps {
+  onClose?: () => void
+}
+
 interface FilterSectionProps {
   title: string
   children: React.ReactNode
@@ -33,7 +37,7 @@ function FilterSection({ title, children }: FilterSectionProps) {
   )
 }
 
-export default function FilterSidebar() {
+export default function FilterSidebar({ onClose }: FilterSidebarProps) {
   const resetFilters = useFiltersStore((s) => s.resetFilters)
   const activeCount = useActiveFilterCount()
 
@@ -52,11 +56,25 @@ export default function FilterSidebar() {
             </span>
           )}
         </h2>
-        {activeCount > 0 && (
-          <Button variant="ghost" size="sm" onClick={resetFilters}>
-            Limpiar
-          </Button>
-        )}
+        <div className="flex items-center gap-1">
+          {activeCount > 0 && (
+            <Button variant="ghost" size="sm" onClick={resetFilters}>
+              Limpiar
+            </Button>
+          )}
+          {onClose && (
+            <button
+              type="button"
+              onClick={onClose}
+              aria-label="Cerrar filtros"
+              className="p-1.5 rounded-lg text-slate-600 hover:text-primary-600 hover:bg-primary-50 dark:text-slate-400 dark:hover:text-primary-400 dark:hover:bg-primary-950 transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary-500 focus-visible:ring-offset-2"
+            >
+              <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" strokeWidth={1.5} stroke="currentColor" className="w-4 h-4" aria-hidden="true">
+                <path strokeLinecap="round" strokeLinejoin="round" d="M6 18 18 6M6 6l12 12" />
+              </svg>
+            </button>
+          )}
+        </div>
       </div>
 
       {/* Búsqueda */}

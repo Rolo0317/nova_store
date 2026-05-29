@@ -14,15 +14,26 @@ vi.mock('@/hooks/useCart', () => ({
   useCart: () => ({ addToCart: vi.fn() }),
 }))
 
-// Header uses uiStore — stub to avoid jsdom issues
-vi.mock('@/store/uiStore', () => ({
-  useUIStore: () => ({
+// Header and FilterDrawer use uiStore — stub with selector support to avoid jsdom issues
+vi.mock('@/store/uiStore', () => {
+  const store = {
     isDarkMode: false,
     toggleDarkMode: vi.fn(),
     isMobileMenuOpen: false,
     toggleMobileMenu: vi.fn(),
-  }),
-}))
+    closeMobileMenu: vi.fn(),
+    isFilterSidebarOpen: false,
+    toggleFilterSidebar: vi.fn(),
+    closeFilterSidebar: vi.fn(),
+    toastMessage: null,
+    showToast: vi.fn(),
+    hideToast: vi.fn(),
+  }
+  return {
+    useUIStore: (selector?: (s: typeof store) => unknown) =>
+      selector ? selector(store) : store,
+  }
+})
 
 // CartIcon uses cartStore
 vi.mock('@/store/cartStore', () => ({

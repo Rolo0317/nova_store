@@ -1,10 +1,12 @@
 import Header from '@/components/layout/Header/Header'
 import FilterSidebar from '@/components/filters/FilterSidebar/FilterSidebar'
+import FilterDrawer from '@/components/filters/FilterDrawer/FilterDrawer'
 import ProductGrid from '@/components/product/ProductGrid/ProductGrid'
 import { Button, EmptyState } from '@/components/ui'
 import { useProducts } from '@/hooks/useProducts'
 import { useCart } from '@/hooks/useCart'
 import { useFiltersStore } from '@/store/filtersStore'
+import { useUIStore } from '@/store/uiStore'
 import { useUrlFiltersSync } from '@/hooks/useUrlFiltersSync'
 import type { Product } from '@/types/product'
 
@@ -13,7 +15,16 @@ export default function CatalogPage() {
 
   const { products, isLoading, error, total, totalPages } = useProducts()
   const { addToCart } = useCart()
-  const { page, setPage, resetFilters } = useFiltersStore()
+  const { page, setPage, resetFilters, search, categories, priceRange, inventoryStatus, sortBy } =
+    useFiltersStore()
+  const { toggleFilterSidebar, isFilterSidebarOpen } = useUIStore()
+
+  const activeFilterCount =
+    (search ? 1 : 0) +
+    (categories.length > 0 ? 1 : 0) +
+    (priceRange[0] > 0 || priceRange[1] < 4_000_000 ? 1 : 0) +
+    (inventoryStatus !== 'all' ? 1 : 0) +
+    (sortBy !== 'newest' ? 1 : 0)
 
   const handleAddToCart = (product: Product) => {
     addToCart(product)
@@ -26,15 +37,15 @@ export default function CatalogPage() {
       <div className="flex-1 max-w-7xl mx-auto w-full px-4 sm:px-6 lg:px-8 py-8">
         <div className="flex gap-8">
           {/* Filter sidebar — hidden on mobile, visible from md */}
-          <div className="hidden md:block w-64 flex-shrink-0">
+          <aside className="hidden md:block w-64 flex-shrink-0" aria-label="Filtros de búsqueda">
             <div className="sticky top-24">
               <FilterSidebar />
             </div>
-          </div>
+          </aside>
 
           {/* Main content */}
           <main className="flex-1 min-w-0">
-            {/* Page title + count */}
+            {/* Page title + count + mobile filter button */}
             <div className="mb-6 flex items-center justify-between gap-4">
               <div>
                 <h1 className="text-2xl font-bold text-slate-900 dark:text-white">Catálogo</h1>
@@ -44,6 +55,28 @@ export default function CatalogPage() {
                   </p>
                 )}
               </div>
+
+              {/* Mobile: open filter drawer */}
+              <button
+                type="button"
+                onClick={toggleFilterSidebar}
+                aria-label={`Abrir filtros${activeFilterCount > 0 ? `, ${activeFilterCount} activos` : ''}`}
+                aria-expanded={isFilterSidebarOpen}
+                className="md:hidden inline-flex items-center gap-2 px-3 py-2 text-sm font-medium rounded-lg border border-slate-200 dark:border-slate-700 text-slate-700 dark:text-slate-300 hover:border-primary-400 hover:text-primary-600 dark:hover:text-primary-400 transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary-500 focus-visible:ring-offset-2 flex-shrink-0"
+              >
+                <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" strokeWidth={1.5} stroke="currentColor" className="w-4 h-4" aria-hidden="true">
+                  <path strokeLinecap="round" strokeLinejoin="round" d="M12 3c2.755 0 5.455.232 8.083.678.533.09.917.556.917 1.096v1.044a2.25 2.25 0 0 1-.659 1.591l-5.432 5.432a2.25 2.25 0 0 0-.659 1.591v2.927a2.25 2.25 0 0 1-1.244 2.013L9.75 21v-6.568a2.25 2.25 0 0 0-.659-1.591L3.659 7.409A2.25 2.25 0 0 1 3 5.818V4.774c0-.54.384-1.006.917-1.096A48.32 48.32 0 0 1 12 3Z" />
+                </svg>
+                Filtros
+                {activeFilterCount > 0 && (
+                  <span
+                    className="inline-flex items-center justify-center min-w-[18px] h-[18px] px-1 rounded-full bg-primary-500 text-white text-[10px] font-bold"
+                    aria-hidden="true"
+                  >
+                    {activeFilterCount}
+                  </span>
+                )}
+              </button>
             </div>
 
             {/* Error state */}
@@ -138,6 +171,9 @@ export default function CatalogPage() {
           © 2026 Nova Store · Prueba técnica Locatel
         </p>
       </footer>
+
+      {/* Mobile filter drawer */}
+      <FilterDrawer />
     </div>
   )
 }
