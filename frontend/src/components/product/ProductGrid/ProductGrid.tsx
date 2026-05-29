@@ -21,11 +21,12 @@ export default function ProductGrid({
         ? Array.from({ length: skeletonCount }, (_, i) => (
             <SkeletonProductCard key={i} />
           ))
-        : products.map((product) => (
+        : products.map((product, index) => (
             <ProductCard
               key={product.id}
               product={product}
               onAddToCart={onAddToCart}
+              staggerIndex={index}
             />
           ))}
     </div>

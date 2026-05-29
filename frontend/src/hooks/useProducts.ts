@@ -1,4 +1,4 @@
-import { useState, useEffect, useRef, useMemo, useCallback } from 'react'
+import { useState, useEffect, useMemo, useCallback } from 'react'
 import { productsApi } from '@/api/products'
 import { useFiltersStore } from '@/store/filtersStore'
 import { useDebounce } from './useDebounce'
@@ -22,24 +22,36 @@ export function useProducts(): UseProductsResult {
   const [error, setError] = useState<Error | null>(null)
   const [tick, setTick] = useState(0)
 
-  // Memoize the fetch key so JSON.stringify only runs when a relevant value changes
-  const fetchKey = useMemo(() => JSON.stringify({
-    search: debouncedSearch,
-    categories: filters.categories,
-    priceRange: filters.priceRange,
-    inventoryStatus: filters.inventoryStatus,
-    sortBy: filters.sortBy,
-    page: filters.page,
-    tick,
-  // eslint-disable-next-line react-hooks/exhaustive-deps
-  }), [debouncedSearch, filters.categories, filters.priceRange, filters.inventoryStatus, filters.sortBy, filters.page, tick])
-
-  const prevKeyRef = useRef<string>('')
+  // Memoize fetch key — only recomputes when a filter value actually changes.
+  // NOTE: prevKeyRef was intentionally removed. React StrictMode mounts components
+  // twice: the first effect run stored the key in the ref, the second run found
+  // prevKeyRef === fetchKey and returned early with no fetch. Removing the ref lets
+  // the dependency array handle deduplication; the `cancelled` flag handles
+  // concurrent requests when deps change mid-flight.
+  const fetchKey = useMemo(
+    () =>
+      JSON.stringify({
+        search: debouncedSearch,
+        categories: filters.categories,
+        priceRange: filters.priceRange,
+        inventoryStatus: filters.inventoryStatus,
+        sortBy: filters.sortBy,
+        page: filters.page,
+        tick,
+      }),
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+    [
+      debouncedSearch,
+      filters.categories,
+      filters.priceRange,
+      filters.inventoryStatus,
+      filters.sortBy,
+      filters.page,
+      tick,
+    ],
+  )
 
   useEffect(() => {
-    if (prevKeyRef.current === fetchKey) return
-    prevKeyRef.current = fetchKey
-
     let cancelled = false
     setIsLoading(true)
 

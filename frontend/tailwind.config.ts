@@ -33,8 +33,8 @@ export default {
         },
       },
       fontFamily: {
-        sans: ['Inter', 'system-ui', 'sans-serif'],
-        mono: ['JetBrains Mono', 'monospace'],
+        sans: ['Space Grotesk', 'system-ui', 'sans-serif'],
+        mono: ['DM Mono', 'monospace'],
       },
       borderRadius: {
         card: '0.75rem',
@@ -45,13 +45,13 @@ export default {
         'card-hover': '0 8px 24px 0 rgba(108,99,255,0.15)',
       },
       animation: {
-        'fade-in': 'fadeIn 0.2s ease-out',
+        'fade-in': 'fadeIn 0.45s cubic-bezier(0.16,1,0.3,1) both',
         'slide-in-right': 'slideInRight 0.3s ease-out',
         shimmer: 'shimmer 1.6s infinite linear',
       },
       keyframes: {
         fadeIn: {
-          from: { opacity: '0', transform: 'translateY(4px)' },
+          from: { opacity: '0', transform: 'translateY(12px)' },
           to:   { opacity: '1', transform: 'translateY(0)' },
         },
         slideInRight: {
