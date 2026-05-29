@@ -73,6 +73,22 @@ export default function CartSummary({ subtotal, onClose }: CartSummaryProps) {
       >
         Seguir comprando
       </button>
+
+      {/* Trust badges */}
+      <div className="flex items-center justify-center gap-4 pt-1 border-t border-slate-100 dark:border-slate-800">
+        {[
+          { icon: '🔒', label: 'Pago seguro' },
+          { icon: '✅', label: 'Garantía oficial' },
+          { icon: '↩️', label: 'Devolución fácil' },
+        ].map(({ icon, label }) => (
+          <div key={label} className="flex flex-col items-center gap-0.5">
+            <span className="text-base" role="img" aria-hidden="true">{icon}</span>
+            <span className="text-[9px] text-slate-400 dark:text-slate-500 font-medium text-center leading-tight">
+              {label}
+            </span>
+          </div>
+        ))}
+      </div>
     </div>
   )
 }
