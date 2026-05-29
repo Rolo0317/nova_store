@@ -47,7 +47,7 @@ export function useProducts(): UseProductsResult {
         search: debouncedSearch || undefined,
         category: filters.categories[0] ?? undefined,
         minPrice: filters.priceRange[0] > 0 ? filters.priceRange[0] : undefined,
-        maxPrice: filters.priceRange[1] < 2000 ? filters.priceRange[1] : undefined,
+        maxPrice: filters.priceRange[1] < 4_000_000 ? filters.priceRange[1] : undefined,
         inventoryStatus: filters.inventoryStatus !== 'all' ? filters.inventoryStatus : undefined,
         sortBy: filters.sortBy,
         page: filters.page,

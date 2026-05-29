@@ -2,7 +2,7 @@ import { create } from 'zustand'
 import type { FiltersState, FiltersActions, SortOption } from '@/types/filters'
 import type { InventoryStatus } from '@/types/product'
 
-const DEFAULT_PRICE_RANGE: [number, number] = [0, 2000]
+const DEFAULT_PRICE_RANGE: [number, number] = [0, 4_000_000]
 
 type FiltersStore = FiltersState & FiltersActions
 
